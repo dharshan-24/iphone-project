@@ -1,0 +1,206 @@
+<<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>iPhone Store</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Poppins", sans-serif;
+    }
+
+    body {
+      background: #f5f7fa;
+      color: #333;
+    }
+
+    header {
+      background: #000;
+      color: white;
+      padding: 15px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    header h1 {
+      font-size: 1.6rem;
+      letter-spacing: 1px;
+    }
+
+    .cart {
+      background: #fff;
+      color: #000;
+      padding: 8px 15px;
+      border-radius: 30px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .cart:hover {
+      background: #ff3b30;
+      color: #fff;
+      transition: 0.3s;
+    }
+
+    .hero {
+      text-align: center;
+      padding: 60px 20px;
+      background: linear-gradient(120deg, #1d1d1f, #2f2f30);
+      color: white;
+    }
+
+    .hero h2 {
+      font-size: 2.5rem;
+      margin-bottom: 10px;
+    }
+
+    .hero p {
+      font-size: 1.2rem;
+      color: #ccc;
+    }
+
+    .products {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 25px;
+      padding: 50px 80px;
+    }
+
+    .card {
+      background: #fff;
+      border-radius: 15px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+      text-align: center;
+      padding: 20px;
+      transition: transform 0.3s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+    }
+
+    .card img {
+      width: 200px;
+      height: 200px;
+      object-fit: contain;
+    }
+
+    .card h3 {
+      margin: 10px 0;
+      font-size: 1.2rem;
+    }
+
+    .card p {
+      font-size: 1rem;
+      color: #777;
+      margin-bottom: 10px;
+    }
+
+    .price {
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: #333;
+    }
+
+    .btn {
+      display: inline-block;
+      margin-top: 10px;
+      padding: 10px 15px;
+      border: none;
+      background: #0071e3;
+      color: #fff;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .btn:hover {
+      background: #005bb5;
+    }
+
+    footer {
+      text-align: center;
+      padding: 30px;
+      background: #000;
+      color: #fff;
+      margin-top: 50px;
+    }
+
+    @media (max-width: 768px) {
+      header {
+        flex-direction: column;
+        gap: 10px;
+      }
+      .products {
+        padding: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>iPhone Store</h1>
+    <div class="cart">🛒 Cart (<span id="cart-count">0</span>)</div>
+  </header>
+
+  <section class="hero">
+    <h2> iPhone Collection</h2>
+    
+  </section>
+
+  <section class="products" id="product-list">
+    <!-- iPhone Products -->
+    <div class="card">
+      <img src="iphone 15pro max.webp" alt="iPhone 15 Pro Max">
+      <h3>iPhone 15 Pro Max</h3>
+      <p>white  - 256GB</p>
+      <div class="price">₹1,59,900</div>
+      <button class="btn" onclick="addToCart('iPhone 15 Pro Max')">Add to Cart</button>
+    </div>
+
+    <div class="card">
+      <img src="iphone 15.jpg" alt="iPhone 15">
+      <h3>iPhone 15</h3>
+      <p>white- 128GB</p>
+      <div class="price">₹79,900</div>
+      <button class="btn" onclick="addToCart('iPhone 15')">Add to Cart</button>
+    </div>
+
+    <div class="card">
+      <img src="iphone 14.jpg" alt="iPhone 14">
+      <h3>iPhone 14</h3>
+      <p>white - 128GB</p>
+      <div class="price">₹69,900</div>
+      <button class="btn" onclick="addToCart('iPhone 14')">Add to Cart</button>
+    </div>
+
+    <div class="card">
+      <img src="IPPHONE SE.webp" alt="iPhone SE">
+      <h3>iPhone SE (3rd Gen)</h3>
+      <p>red - 64GB</p>
+      <div class="price">₹49,900</div>
+      <button class="btn" onclick="addToCart('iPhone SE')">Add to Cart</button>
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2025 iPhone Store | Designed by Dharshan</p>
+  </footer>
+
+  <script>
+    let cartCount = 0;
+    function addToCart(product) {
+      cartCount++;
+      document.getElementById("cart-count").innerText = cartCount;
+      alert(`${product} added to your cart 🛒`);
+    }
+  </script>
+</body>
+</html>
